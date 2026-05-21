@@ -1,0 +1,400 @@
+/* RESET */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.pokedex-case {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;           /* Hard lock to exactly the visible screen height */
+  width: 100vw;
+  background: #ff1f1f;
+  box-sizing: border-box;
+  overflow: hidden;       /* Absolutely halts browser/body window scrolling */
+}
+/* TOP & BOTTOM RED BARS */
+.pokedex-top-red {
+  height: 50px;            /* Set exact height */
+  flex-shrink: 0;          /* CRITICAL: Stops it from shrinking */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ff1f1f;
+  box-sizing: border-box;
+}
+
+.pokedex-bottom-red {
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between; /* Spreads Left, Middle, and Right sections evenly */
+  align-items: center;
+  padding: 0 12px;
+  background: #ff1f1f;
+  box-sizing: border-box; 
+}
+
+/* CENTER AREA (THE BLUE SCREEN) */
+.pokedex-center-area {
+  flex: 1;                 /* Takes up all remaining space */
+  min-height: 0;           /* CRITICAL: Allows it to shrink below its content size */
+  padding: 10px 15px;
+  background: #ff1f1f;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.blue-screen {
+  height: 100%;            /* Fills exactly the room provided by pokedex-screen-area */
+  width: 100%;
+  background-color: #30a7d7;
+  border: 4px solid #333;
+  border-radius: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* THE BASE HARDWARE LOWER LAYER FOR THE HOME VIEW */
+/* GRID SYSTEM (3x4) */
+
+
+.sprite-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  /* Remove the white background from here since it's dynamic now */
+  transition: background 0.3s ease; 
+}
+
+.sprite-wrap img {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  /* This shadow helps the sprite pop against the type colors */
+  filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
+}
+
+.pokemon-block {
+  /* Keep the border thick and dark to frame the colors */
+  border: 4px solid #333;
+  background: #333; /* Fallback */
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* THE UPDATED BLACK BAR */
+.name-bar {
+  background: #333;
+  color: white;
+  
+  /* 1. LOCK THE HEIGHT: This keeps the grid perfectly symmetrical */
+  height: 52px; 
+  
+  /* 2. VERTICAL ALIGNMENT: Centers 1-line or 2-line names perfectly */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  padding: 2px 4px;
+  border-top: 3px solid #333;
+  box-sizing: border-box; /* Ensures padding doesn't grow the box */
+}
+
+.p-id {
+  color: #ffcb05;
+  font-size: 0.55rem;
+  font-weight: bold;
+  margin-bottom: 1px;
+}
+
+.p-name {
+  color: white;
+  text-transform: uppercase;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+  
+  /* 1. KEEP IT ON ONE LINE */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* If it's STILL too long, it will fade with ... */
+
+  /* 2. BETTER CLAMPING */
+  /* Min: 0.55rem (readable), Pref: 1.8vw, Max: 0.75rem */
+  font-size: clamp(0.55rem, 1.8vw, 0.75rem); 
+  
+  /* 3. LIGHT SQUEEZE */
+  letter-spacing: -0.2px; 
+  line-height: 1.2;
+}
+
+/* Ensure the grid gap is enough to look clean */
+.pokedex-grid {
+  flex: 1;                 /* Grows to fill the blue screen */
+  min-height: 0;           /* Allows it to be smaller than the cards' content if needed */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr); /* Divides available screen height into 4 rows */
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+/* BUTTONS */
+.nav-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.nav-slot {
+  width: 80px; /* Anchors the width so buttons don't move */
+  display: flex;
+  justify-content: center;
+}
+
+.nav-rect {
+  width: 70px;
+  height: 50px;
+  background: #333;
+  border: 4px solid #111;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ARROWS (The missing pieces) */
+.arrow-left {
+  width: 0; height: 0; 
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 15px solid white;
+}
+
+.arrow-right {
+  width: 0; height: 0; 
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid white;
+}
+/* Loading Screen Styles */
+.loading-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background-color: #ff1c1c;
+  font-family: monospace;
+  text-align: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #fff;
+  border-top-color: #333;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Header Text */
+.gen-header {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+}
+
+/* Ensure the scroll viewport works for the big lists */
+.scroll-viewport {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 10px;
+}
+.pokedex-footer-filters {
+  flex: 1;                     /* Spans across all available middle space */
+  display: flex;
+  justify-content: center;     /* Centers the filters horizontally */
+  align-items: center;
+  gap: 8px;                    /* Small gap between multiple filters */
+  padding: 0 10px;
+}
+
+/* HARDWARE-STYLE FILTER INPUTS */
+.footer-filter-select {
+  background: #222;            /* Sleek black matching the buttons */
+  color: #fff;
+  border: 2px solid #111;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: monospace;
+  font-size: 0.65rem;
+  font-weight: bold;
+  cursor: pointer;
+  outline: none;
+}
+
+.footer-filter-select:hover {
+  border-color: #ffcb05;      /* Highlights yellow on hover */
+  color: #ffcb05;
+}
+/* POSITION ANCHOR TO HANDLE OVERLAY LAYER */
+.pokedex-bottom-nav {
+  position: relative; /* Anchors the absolute positioned filter modal popup */
+}
+
+/* POKEBALL TOGGLE PROPERTIES */
+.pokeball-filter-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pokeball-filter-btn.active-open svg {
+  filter: drop-shadow(0 0 6px #ffcb05); /* Glow effect when menu is active */
+}
+
+/* FLOATING FILTER MENU CABINET PACK */
+.filter-overlay-modal {
+  position: absolute;
+  bottom: 56px; /* Positions it floating neatly directly over the lower casing line */
+  left: 12px;
+  right: 12px;
+  background: #222222; /* Matches the dark gray component texture style */
+  border: 4px solid #333333;
+  border-radius: 12px;
+  box-shadow: 0 -6px 25px rgba(0,0,0,0.75);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  z-index: 9999; /* Forces menu to render above your main display list cards */
+}
+
+.filter-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #333;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.filter-modal-header h2 {
+  color: #ffcb05;
+  font-family: monospace;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.close-modal-btn {
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.close-modal-btn:hover {
+  color: #ff1f1f;
+}
+
+.filter-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 220px;
+  overflow-y: auto; /* Internal scrolling within the popup menu block if lists get huge */
+}
+
+.filter-group-section h3 {
+  color: #ff3e3e;
+  font-family: monospace;
+  font-size: 0.65rem;
+  margin: 0 0 6px 0;
+}
+
+/* DOUBLE COLUMN STACK ADJUSTMENTS */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.custom-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.custom-check-label input[type="checkbox"] {
+  accent-color: #ffcb05; /* Golds out checked inputs natively */
+  cursor: pointer;
+}
+
+.check-text {
+  color: #eee;
+  font-family: monospace;
+  font-size: 0.7rem;
+  text-transform: capitalize;
+}
+
+.filter-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 2px solid #333;
+}
+
+.reset-filters-btn {
+  background: #444;
+  color: #fff;
+  border: 1px solid #555;
+  font-family: monospace;
+  font-size: 0.65rem;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.apply-filters-btn {
+  background: #ffcb05;
+  color: #222;
+  border: 1px solid #bfa404;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 0.65rem;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}

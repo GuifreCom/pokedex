@@ -1,0 +1,329 @@
+/* ==========================================================================
+   POKEMON DETAIL PAGE STYLES
+   ========================================================================== */
+
+/* DETAIL LAYOUT CONTAINER */
+.detail-title{
+    color:white
+}
+.detail-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  gap: 6px; /* Reduced from 8px to save vertical space */
+  box-sizing: border-box;
+}
+
+.detail-title {
+  color: white;
+  font-family: monospace;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+/* BUTTON HEADER ROW */
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.nav-btn-style {
+  background: #333;
+  color: #ffcb05;
+  border: 2px solid #222;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: monospace;
+  font-size: 0.65rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.nav-btn-style:hover {
+  background: #444;
+}
+.active-toggle {
+  background: #ffcb05;
+  color: #333;
+  border-color: #ffcb05;
+}
+
+
+/* VISUAL AREA */
+.detail-visuals {
+  height: 35%; /* Reduced from 40% to make room for bottom nav buttons */
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 4px solid #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.detail-visuals img {
+  height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.2));
+}
+
+/* CONTENT CONTAINER SWITCH */
+.detail-content-area {
+  flex: 1;
+  min-height: 0;        /* Hard requirement for nested flexbox layouts */
+  display: flex;
+}
+
+/* PANEL VIEW 1: STATS SCREEN */
+.detail-stats-container {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.9);
+  border: 3px solid #333;
+  border-radius: 8px;
+  padding: 6px 8px; /* Tighter vertical padding */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around; /* Better distribution than space-between */
+}
+
+.detail-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 14px; /* Hard lock row height to prevent swelling */
+}
+.detail-stat-label {
+  width: 60px;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #333;
+}
+.detail-stat-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: #ddd;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.detail-stat-bar-fill {
+  height: 100%;
+}
+.detail-stat-value {
+  width: 20px;
+  text-align: right;
+  font-size: 0.6rem;
+  font-family: monospace;
+  font-weight: bold;
+}
+
+/* PANEL VIEW 2: MORE DATA CONTAINER */
+.more-info-container {
+  flex: 1;
+  background: #222;
+  border: 3px solid #333;
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 4px;
+  min-height: 0;        /* Ensures the text container shrinks, not the image */
+}
+.info-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.info-ability {
+  font-size: 0.65rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #ffcb05;
+}
+.detail-types {
+  display: flex;
+  gap: 5px;
+}
+.type-badge {
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.entry-description {
+  margin: 0;
+  font-size: 1rem;   /* Shrunk from 0.65rem */
+  line-height: 0.8rem;
+  color: #ddd;
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 6px; /* Tighter padding */
+  border-radius: 4px;
+  border-left: 3px solid #ffcb05;
+}
+
+/* WEAKNESS BLOCKS */
+.weakness-box {
+  margin-top: 0;
+}
+
+.weakness-box h3 {
+  color: #ff3e3e;
+  margin: 0 0 2px 0; /* Tighter margin */
+  font-size: 0.55rem;
+  letter-spacing: 0.5px;
+  text-align: left; /* Aligns nicely with the grid below */
+}
+
+.weakness-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px; /* Tighter spacing between badges */
+}
+
+.weakness-badge {
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  text-align: center;
+  padding: 2px 0; /* Shrunk padding */
+  color: white;
+  border-radius: 3px;
+}
+.pokemon-data-box {
+  background-color: #30a7d7;
+  border-radius: 6px;
+  padding: 6px 10px; /* Reduced padding from 8px 12px */
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.data-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* Shrunk from 8px to save vertical space */
+}
+
+.data-value {
+  color: #212121;
+  font-size: 0.75rem; /* Shrunk slightly from 0.8rem */
+  font-weight: bold;
+  text-transform: capitalize;
+}
+.data-label {
+    color:black
+}
+/* ACTION BAR OVERHAUL */
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 4px; /* Keeps them from touching if the screen is ultra-narrow */
+}
+
+/* Base button updates */
+.nav-btn-style {
+  flex: 1; /* Makes all three buttons exact equal width */
+  text-align: center;
+  background: #333;
+  color: #ffcb05;
+  border: 2px solid #222;
+  border-radius: 4px;
+  padding: 4px 0; /* Vertical padding only so width is even */
+  font-family: monospace;
+  font-size: 0.6rem; /* Slightly smaller text so three buttons sit clean */
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-btn-style:hover {
+  background: #444;
+}
+
+/* Toggle Styles */
+
+/* SHINY SPECIAL BUTTON EFFECTS */
+.shiny-toggle-btn {
+  color: #92e0ff; /* Light blue sparkles look text default */
+}
+
+.shiny-active {
+  background: #f1c40f; /* Bright golden hue when active */
+  color: #222;
+  border-color: #d4ac0d;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+/* BOTTOM FRAME NAVIGATION BAR */
+.pokedex-bottom-nav {
+  height: 50px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  background: #ff1f1f; /* The bright Pokedex Red background */
+  border-top: 4px solid #333; /* Dark casing divider line */
+  box-sizing: border-box;
+}
+
+/* THE BLACK BOX NAVIGATION BUTTONS */
+.arrow-nav-btn {
+  background: #333; /* Matches the exact dark gray/black from the top buttons */
+  color: #ffcb05; /* Classical yellow text arrow color */
+  border: 2px solid #222; /* Dark outer border rim */
+  border-radius: 4px;
+  padding: 4px 16px; /* Horizontal padding makes them wide rectangles */
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); /* Subtle premium inner glare */
+}
+
+/* Hover effect matching top buttons */
+.arrow-nav-btn:hover:not(:disabled) {
+  background: #444;
+}
+
+/* Active pressed down state */
+.arrow-nav-btn:active:not(:disabled) {
+  background: #222;
+}
+
+/* Faded out styling when disabled at limits */
+.arrow-nav-btn:disabled {
+  background: #222;
+  color: #555;
+  border-color: #111;
+  cursor: not-allowed;
+}
+.blue-screen {
+  height: 100%;     /* Fills exactly the space provided by .pokedex-screen-area */
+  width: 100%;
+  border-radius: 12px;
+  border: 4px solid #333;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.pokedex-case {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Or whatever your maximum container height is */
+  box-sizing: border-box;
+}
+
+/* THE CONTAINER HOLDING THE BLUE SCREEN */
+.pokedex-screen-area {
+  flex: 1;          /* Takes up all available space EXCEPT what the bottom nav needs */
+  min-height: 0;    /* Crucial: prevents the screen area from ballooning out */
+  padding: 10px;    /* Keeps the blue screen away from the red casing edge */
+  box-sizing: border-box;
+}
